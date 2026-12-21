@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>RenalCheck AI</title>
+  <style>
+    :root {
+      --fs-scale: 1.12;
+      --bg: #f1f5f4;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #ccfbf1;
+
+      --blue: #0369a1;
+      --blue-dark: #075985;
+      --blue-soft: #e0f2fe;
+      --blue-text: #0c4a6e;
+
+      --red: #b91c1c;
+      --red-border: #dc2626;
+      --red-soft: #fef2f2;
+      --red-text: #7f1d1d;
+
+      --amber: #b45309;
+      --amber-border: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-text: #78350f;
+
+      --green: #15803d;
+      --green-border: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-text: #14532d;
+
+      --radius: 20px;
+      --nav-h: 72px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    html {
+      font-size: calc(17px * var(--fs-scale));
+      -webkit-text-size-adjust: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(15, 118, 110, 0.14);
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(var(--nav-h) + 40px + env(safe-area-inset-bottom));
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Cabeçalho fixo compacto e legível */
+    .topbar {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #ffffff;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.94;
+    }
+
+    .font-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-font {
+      width: auto;
+      min-width: 48px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-font:active,
+    .btn-font[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--teal-dark);
+    }
+
+    /* Área principal */
+    main {
+      max-width: 720px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Botões grandes e labels acessíveis */
+    button,
+    .btn-label {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 16px;
+      border: none;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active,
+    .btn-label:active {
+      transform: scale(0.985);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-hero {
+      min-height: 92px;
+      padding: 18px 16px;
+      background: var(--teal);
+      color: #ffffff;
+      flex-direction: column;
+      gap: 4px;
+      border: 2px solid var(--teal-dark);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-hero:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-hero-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .btn-hero-sub {
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+      border: 2px solid var(--teal-dark);
+    }
+
+    .btn-secondary {
+      background: var(--blue);
+      color: #ffffff;
+      border: 2px solid var(--blue-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-voice {
+      background: #1e293b;
+      color: #ffffff;
+      border: 2px solid #0f172a;
+      min-height: 58px;
+      font-size: 1.04rem;
+    }
+
+    .btn-voice.speaking {
+      background: var(--red);
+      border-color: var(--red-text);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 2px solid var(--red-border);
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      width: auto;
+    }
+
+    .btn-danger-full {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 2px solid var(--red-border);
+      width: 100%;
+    }
+
+    .btn-compact {
+      width: auto;
+      min-height: 46px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .actions-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Banner de status dos exames na tela inicial */
+    .exam-banner {
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+
+    .exam-banner-critico {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .exam-banner-atencao {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .exam-banner-ok {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .exam-banner-vazio {
+      background: var(--blue-soft);
+      border-color: #38bdf8;
+      color: var(--blue-text);
+    }
+
+    .exam-banner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .exam-banner-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .exam-banner-text {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Card de veredito alimentar (semáforo com ícone + borda + texto) */
+    .verdict-card {
+      border-radius: 20px;
+      padding: 18px;
+      border: 3px solid var(--border);
+      display: grid;
+      gap: 12px;
+    }
+
+    .verdict-EVITAR {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .verdict-MODERAR {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .verdict-MAIS_SEGURO {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .verdict-VERIFICAR {
+      background: var(--blue-soft);
+      border-color: #2563eb;
+      color: var(--blue-text);
+    }
+
+    .verdict-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .verdict-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .verdict-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 2px;
+    }
+
+    .verdict-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .verdict-product {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .verdict-explanation {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .verdict-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    /* Grade visual de nutrientes */
+    .nutrient-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .nutrient-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nutrient-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--text);
+    }
+
+    .nutrient-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .nutrient-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .nutrient-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Caixas de alerta / status */
+    .alerta-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      border: 2px solid transparent;
+    }
+
+    .alerta-critico {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .alerta-aviso {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .alerta-info {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      border-color: #38bdf8;
+    }
+
+    .alerta-ok {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    /* Cards de exames (sem tabela apertada) */
+    .exam-cards {
+      display: grid;
+      gap: 10px;
+    }
+
+    .exam-card {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .exam-card-critico {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .exam-card-alto,
+    .exam-card-baixo {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .exam-card-normal {
+      background: #ffffff;
+      border-color: var(--green-border);
+    }
+
+    .exam-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exam-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .exam-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+    }
+
+    .pill-critico {
+      background: #fee2e2;
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .pill-alto,
+    .pill-baixo {
+      background: #fef3c7;
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .pill-normal {
+      background: #dcfce7;
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .pill-info {
+      background: #e0f2fe;
+      color: var(--blue-text);
+      border-color: #38bdf8;
+    }
+
+    .exam-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Seções expansíveis (<details>) */
+    details.acc {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 52px;
+      color: var(--text);
+    }
+
+    details.acc summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.acc summary::after {
+      content: "▼";
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+    }
+
+    details.acc[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    details.acc .acc-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Checkboxes grandes */
+    .chk-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 52px;
+    }
+
+    .chk-row input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--teal);
+    }
+
+    /* Campos de formulário grandes */
+    select,
+    input[type="number"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .grid-sp {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-sp label {
+      display: grid;
+      gap: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .seg-btn {
+      min-height: 48px;
+      padding: 8px 6px;
+      font-size: 0.86rem;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal-dark);
+    }
+
+    /* Painel de upload de exame (simples e guiado) */
+    .drawer-card {
+      border: 2.5px solid var(--blue);
+      background: #f8fafc;
+    }
+
+    /* Lista de gerenciamento de exclusão (escondida em Ajustes) */
+    .manage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+    }
+
+    .manage-info {
+      display: grid;
+      gap: 2px;
+      font-size: 0.9rem;
+    }
+
+    /* Navegação inferior fixa com safe-area iOS */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: #ffffff;
+      border-top: 2px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      position: relative;
+      min-height: 58px;
+      padding: 6px 4px;
+      background: transparent;
+      color: var(--muted);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: var(--teal);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 26px);
+      background: var(--red-border);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 4px 12px 12px;
+    }
+
+    .spinner-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(3, 105, 161, 0.25);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .preview-thumb {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>RenalCheck AI</h1>
+        <p id="topbarSub">Posso comer? · Com leitura por voz</p>
+      </div>
+      <div class="font-controls" role="group" aria-label="Tamanho da letra">
+        <button id="btnFonteMenor" type="button" class="btn-font" aria-label="Diminuir letra">A−</button>
+        <button id="btnFonteMaior" type="button" class="btn-font" aria-label="Aumentar letra">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Área de status / carregamento -->
+    <section id="statusCard" class="card hidden" aria-live="polite"></section>
+
+    <!-- ABA 1: INÍCIO (Posso comer?) -->
+    <section id="tabInicio" class="tab-panel" role="tabpanel" aria-label="Início">
+      <div id="homeExamBanner" class="exam-banner exam-banner-vazio">
+        <div class="exam-banner-head">
+          <p class="exam-banner-title">Carregando seus últimos exames…</p>
+        </div>
+      </div>
+
+      <section class="card actions-stack">
+        <h2 class="card-title" style="margin-bottom: 2px;">O que você quer fazer?</h2>
+
+        <!-- Label nativo ligado a input visually hidden: confiável no Safari iOS -->
+        <label for="inputRotuloCamera" class="btn-label btn-hero">
+          <span class="btn-hero-title">📷 Tirar Foto: Posso Comer?</span>
+          <span class="btn-hero-sub">Abre a câmera para foto do alimento ou rótulo</span>
+        </label>
+        <input id="inputRotuloCamera" type="file" accept="image/*" capture="environment" class="sr-only" />
+
+        <label for="inputRotuloGaleria" class="btn-label btn-outline">
+          <span>🖼️ Escolher Foto ou PDF do Rótulo</span>
+        </label>
+        <input id="inputRotuloGaleria" type="file" accept="image/*,application/pdf" class="sr-only" />
+
+        <button id="btnAbrirUploadExame" type="button" class="btn-secondary">
+          <span>📄 Guardar Novo Exame</span>
+        </button>
+      </section>
+
+      <!-- Painel guiado para envio de exame -->
+      <section id="uploadExameCard" class="card drawer-card hidden">
+        <h2 class="card-title">Guardar Exame (PDF ou Foto)</h2>
+        <p class="card-subtitle">Antes de enviar para leitura na API, confirme que o documento está sem nome, CPF ou
+          dados pessoais.</p>
+
+        <label class="chk-row">
+          <input id="chkAnonimizado" type="checkbox" />
+          <span><strong>Confirmo</strong> que o exame está anonimizado ou é de teste.</span>
+        </label>
+
+        <label class="chk-row" style="margin-top: 8px;">
+          <input id="chkIncluirSorologias" type="checkbox" />
+          <span>Incluir sorologias (opcional — normalmente deixe desmarcado).</span>
+        </label>
+
+        <div class="actions-stack" style="margin-top: 12px;">
+          <button id="btnExame" type="button" class="btn-secondary">Selecionar PDF(s) ou Foto(s) do Exame</button>
+          <input id="inputExame" type="file" accept="application/pdf,image/*" multiple class="sr-only" />
+          <button id="btnFecharUploadExame" type="button" class="btn-outline">Cancelar</button>
+        </div>
+      </section>
+
+      <!-- Resultado da foto do alimento ou leitura do exame -->
+      <section id="resultadoCard" class="card hidden" aria-live="polite"></section>
+    </section>
+
+    <!-- ABA 2: EXAMES -->
+    <section id="tabExames" class="tab-panel hidden" role="tabpanel" aria-label="Meus Exames">
+      <section id="examesConteudo" class="actions-stack">
+        <div class="card">
+          <p class="muted" style="margin: 0;">Carregando exames…</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ABA 3: AJUSTES (Voz, Letra, Perfil, Metas e Exclusão segura) -->
+    <section id="tabAjustes" class="tab-panel hidden" role="tabpanel" aria-label="Ajustes">
+      <section class="card actions-stack">
+        <h2 class="card-title">Tamanho da Letra</h2>
+        <div class="seg-group" role="group" aria-label="Escolher tamanho da letra">
+          <button id="btnScaleNormal" type="button" class="seg-btn" data-scale="1">Normal</button>
+          <button id="btnScaleGrande" type="button" class="seg-btn" data-scale="1.12">Grande</button>
+          <button id="btnScaleMuitoGrande" type="button" class="seg-btn" data-scale="1.28">Bem Grande</button>
+        </div>
+      </section>
+
+      <section class="card actions-stack">
+        <h2 class="card-title">Leitura em Voz Alta</h2>
+        <div class="field-group">
+          <label>Velocidade da fala</label>
+          <div class="seg-group" role="group" aria-label="Velocidade da fala"
+            style="grid-template-columns: repeat(2, 1fr);">
+            <button id="btnRateDevagar" type="button" class="seg-btn" data-rate="0.9">Devagar (0.9×)</button>
+            <button id="btnRateNormal" type="button" class="seg-btn" data-rate="1.0">Normal (1.0×)</button>
+            <button id="btnRateRapido" type="button" class="seg-btn" data-rate="1.3">Rápido (1.3×)</button>
+            <button id="btnRateMuitoRapido" type="button" class="seg-btn" data-rate="1.6">Bem rápido (1.6×)</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="vozSelect">Voz do aparelho</label>
+          <select id="vozSelect">
+            <option value="">Automática (Português do Brasil)</option>
+          </select>
+        </div>
+
+        <label class="chk-row">
+          <input id="chkAutoFala" type="checkbox" />
+          <span>Tentar ler a resposta automaticamente (no iPhone Safari, toque no botão <strong>Ouvir</strong> se não
+            começar sozinho).</span>
+        </label>
+
+        <button id="btnTestarVoz" type="button" class="btn-voice">🔊 Testar Voz</button>
+        <p class="muted" style="margin: 0;">Dica para iPhone: se não sair som, desligue a chave de silencioso na lateral
+          e aumente o volume.</p>
+      </section>
+
+      <section class="card actions-stack">
+        <h2 class="card-title">Usuário e Perfis</h2>
+        <p class="muted" style="margin:0;">Conectado como: <strong id="usuarioAtivoTexto">—</strong></p>
+
+        <div id="seletorPerfilWrap" class="field-group hidden">
+          <label for="perfilSelect">Trocar usuário neste aparelho</label>
+          <select id="perfilSelect"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="inputNovoUsuario">Cadastrar ou entrar com outro nome / e-mail</label>
+          <input id="inputNovoUsuario" type="text" placeholder="Ex.: Maria ou maria@email.com"
+            style="width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--border);border-radius:12px;font-size:1rem;font-family:inherit;background:#fff;color:var(--text);" />
+        </div>
+        <button id="btnEntrarUsuario" type="button" class="btn-primary">Entrar / Cadastrar Usuário</button>
+        <button id="btnRemoverUsuario" type="button" class="btn-outline">Remover usuário atual deste aparelho</button>
+      </section>
+
+      <details id="accMetas" class="acc">
+        <summary>⚙️ Metas e Alertas (para médico ou cuidador)</summary>
+        <div class="acc-body">
+          <p class="muted" style="margin: 0;">Valores iniciais de referência (potássio UKKA 2023 e sódio ANVISA IN
+            75/2020). Ajuste conforme a equipe renal.</p>
+          <div id="metasContainer">
+            <p class="muted">Abra a aba Exames ou aguarde carregar os dados.</p>
+          </div>
+        </div>
+      </details>
+
+      <details id="accGerenciar" class="acc">
+        <summary>🗑️ Gerenciar ou apagar exames</summary>
+        <div class="acc-body">
+          <p class="muted" style="margin: 0;">Os botões de exclusão ficam aqui para evitar toques sem querer.</p>
+          <div id="gerenciarContainer">
+            <p class="muted">Nenhum registro carregado ainda.</p>
+          </div>
+        </div>
+      </details>
+
+      <section class="card alerta-aviso">
+        <strong>Uso educativo e privacidade:</strong> o RenalCheck AI ajuda a ler rótulos e organizar exames, mas não
+        substitui a equipe médica ou nutricional. No plano gratuito da API Gemini, não envie PDFs originais com nome,
+        CPF ou dados de terceiros sem anonimizar antes.
+      </section>
+    </section>
+
+    <footer>RenalCheck AI · Apoio educativo · Em sintomas graves ligue SAMU 192</footer>
+  </main>
+
+  <!-- Navegação inferior fixa (3 abas grandes) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <button id="navInicio" type="button" class="nav-btn" data-tab="inicio" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">📷</span>
+        <span>Comer?</span>
+      </button>
+      <button id="navExames" type="button" class="nav-btn" data-tab="exames">
+        <span class="nav-icon" aria-hidden="true">🧪</span>
+        <span>Exames</span>
+        <span id="navExamesBadge" class="nav-badge hidden" aria-label="Alertas nos exames">0</span>
+      </button>
+      <button id="navAjustes" type="button" class="nav-btn" data-tab="ajustes">
+        <span class="nav-icon" aria-hidden="true">⚙️</span>
+        <span>Ajustes</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="loginOverlay" class="hidden"
+    style="position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;">
+    <section class="card actions-stack" style="width:100%;max-width:440px;">
+      <h2 class="card-title" style="margin:0;">Bem-vindo ao RenalCheck AI</h2>
+      <p class="muted" style="margin:0;">Digite seu nome de usuário ou e-mail para acessar seus exames neste aparelho.
+      </p>
+      <input id="inputLoginInicial" type="text" placeholder="Ex.: Guilherme ou seu@email.com"
+        style="width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--border);border-radius:12px;font-size:1rem;font-family:inherit;background:#fff;color:var(--text);" />
+      <p id="loginErro" class="hidden" style="margin:0;color:var(--red-text);font-size:0.9rem;font-weight:700;"></p>
+      <button id="btnLoginInicial" type="button" class="btn-primary">Entrar</button>
+      <p class="muted" style="margin:0;font-size:0.8rem;">Cada nome ou e-mail abre um histórico separado de exames (modo
+        protótipo sem senha).</p>
+    </section>
+  </div>
+
+  <script src="/app.js?v=5"></script>
+</body>
+
+</html>
